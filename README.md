@@ -3,7 +3,9 @@
 **Global Business student (MIS Concentration) · Future data analyst**
 
 <!-- Mission 3: put your photo on the line below. -->
-(Your photo goes here.)
+<img width="200" alt="EThomas" src="https://github.com/user-attachments/assets/2e9e93fd-c03b-42c6-a71e-ee26b2c64cb8" />
+
+
 
 ## About me
 
