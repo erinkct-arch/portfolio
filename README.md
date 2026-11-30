@@ -1,6 +1,6 @@
-# Hi, I'm (your name) 👋
+# Hi, I'm Erin K. Thomas 👋
 
-**(Your major) student · Future data analyst**
+**Global Business student (MIS Concentration) · Future data analyst**
 
 <!-- Mission 3: put your photo on the line below. -->
 (Your photo goes here.)
@@ -8,7 +8,7 @@
 ## About me
 
 <!-- Mission 1: replace the line below with 2 or 3 sentences about you. -->
-(Write two or three sentences about yourself: what you study, what you enjoy, and the job you would like one day.)
+I like to study the connections between analytics and art! This page is to explore GitHub's features. 
 
 ## My skills
 
@@ -18,9 +18,9 @@
 | --- | --- |
 | Excel | 3 |
 | Python | 1 |
-| Data visualization | 2 |
+| Data visualization | 3 |
 | Machine learning | 1 |
-| Presenting to a team | 3 |
+| Presenting to a team | 4 |
 
 ## My projects
 
