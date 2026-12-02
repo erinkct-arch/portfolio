@@ -12,6 +12,18 @@
 <!-- Mission 1: replace the line below with 2 or 3 sentences about you. -->
 I like to study the connections between analytics and art! This page is to explore GitHub's features. 
 
+## My skills
+
+<!-- Mission 1: change each number. 1 = just starting, 5 = expert. -->
+
+| Skill | My level (1–5) |
+| --- | --- |
+| Excel | 3 |
+| Python | 1 |
+| Data visualization | 3 |
+| Machine learning | 1 |
+| Presenting to a team | 4 |
+
 ## My projects
 
 <!-- Mission 2: this link works once you create projects/project-1.md -->
