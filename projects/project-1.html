@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Predicting Which Customers Will Leave — A customer retention decision tree project by Erin Thomas.">
+  <title>Predicting Which Customers Will Leave | Erin Thomas</title>
+
+  <style>
+    :root {
+      --navy: #192d42;
+      --blue: #49677f;
+      --sage: #82978b;
+      --cream: #f7f7f3;
+      --white: #ffffff;
+      --text: #344252;
+      --muted: #78838d;
+      --border: #e3e8e7;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1080px, 88%);
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+    nav {
+      padding: 23px 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(247, 247, 243, 0.96);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      color: var(--navy);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .back-link {
+      color: var(--blue);
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--sage);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 100px 0 90px;
+      background: var(--white);
+    }
+
+    .eyebrow {
+      color: var(--sage);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(43px, 7vw, 68px);
+      color: var(--navy);
+      line-height: 1.13;
+      font-weight: 400;
+      letter-spacing: -1.5px;
+      max-width: 850px;
+    }
+
+    .hero-description {
+      color: var(--blue);
+      font-size: 17px;
+      margin-top: 20px;
+      max-width: 650px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .meta-tag {
+      background: #edf1ee;
+      border: 1px solid #dce5df;
+      color: #435a53;
+      border-radius: 30px;
+      padding: 7px 15px;
+      font-size: 12px;
+    }
+
+    /* Main content */
+    .project-content {
+      padding: 80px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 35px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--sage);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 37px;
+      font-weight: 400;
+      color: var(--navy);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .info-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 32px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(25, 45, 66, 0.06);
+    }
+
+    .card-number {
+      color: var(--sage);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    .info-card h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      color: var(--navy);
+      font-weight: 400;
+      margin-bottom: 13px;
+    }
+
+    .info-card p {
+      color: #596777;
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    /* Data card */
+    .data-card {
+      grid-column: span 2;
+      background: #edf1ee;
+      border: 1px solid #dce5df;
+      border-radius: 5px;
+      padding: 30px 32px;
+    }
+
+    .data-card h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 23px;
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .data-card p {
+      color: #596777;
+      font-size: 14px;
+    }
+
+    /* Findings */
+    .finding-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--sage);
+      border-radius: 5px;
+      padding: 32px;
+      grid-column: span 2;
+    }
+
+    .finding-card h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      color: var(--navy);
+      font-weight: 400;
+      margin-bottom: 13px;
+    }
+
+    .finding-card p {
+      color: #596777;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    /* Tools */
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 5px;
+    }
+
+    .tool-tag {
+      background: #edf1ee;
+      border: 1px solid #dce5df;
+      color: #435a53;
+      border-radius: 30px;
+      padding: 9px 18px;
+      font-size: 13px;
+    }
+
+    /* Footer */
+    .contact {
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+      padding: 65px 0;
+    }
+
+    .contact p {
+      color: #c4cdd4;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    footer {
+      padding: 20px;
+      text-align: center;
+      background: #142538;
+      color: #aab6c1;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    /* Mobile */
+    @media (max-width: 700px) {
+      .container {
+        width: 88%;
+      }
+
+      nav {
+        padding: 18px 0;
+      }
+
+      .hero {
+        padding: 70px 0;
+      }
+
+      h1 {
+        font-size: 45px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      .project-content {
+        padding: 60px 0;
+      }
+
+      h2 {
+        font-size: 32px;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-card,
+      .data-card,
+      .finding-card {
+        grid-column: span 1;
+        padding: 25px;
+      }
+
+      .info-card h3 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo">ET.</a>
+      <a href="../index.html" class="back-link">← Back to my portfolio</a>
+    </div>
+  </nav>
+
+  <!-- Project Introduction -->
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">Business Analytics · Project 01</p>
+
+      <h1>Predicting Which Customers Will Leave</h1>
+
+      <p class="hero-description">
+        Using a decision tree to identify customers who are likely
+        to cancel their wireless service.
+      </p>
+
+      <div class="hero-meta">
+        <span class="meta-tag">Customer Retention</span>
+        <span class="meta-tag">Decision Tree</span>
+        <span class="meta-tag">Python</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Project Details -->
+  <main class="project-content">
+    <div class="container">
+
+      <div class="section-heading">
+        <p class="section-label">Project Overview</p>
+        <h2>From Data to Decisions</h2>
+      </div>
+
+      <div class="card-grid">
+
+        <!-- Business Question -->
+        <article class="info-card">
+          <p class="card-number">01 / The Challenge</p>
+          <h3>The Business Question</h3>
+          <p>
+            Which SignalBay Wireless customers are likely to cancel?
+          </p>
+        </article>
+
+        <!-- What I Did -->
+        <article class="info-card">
+          <p class="card-number">02 / Methodology</p>
+          <h3>What I Did</h3>
+          <p>
+            I trained a decision tree in Python to sort customers
+            into "stay" and "leave".
+          </p>
+        </article>
+
+        <!-- Data -->
+        <article class="data-card">
+          <p class="card-number">Project Dataset</p>
+          <h3>The Data</h3>
+          <p>
+            2,400 practice customers with their contract, monthly
+            charge and support calls.
+          </p>
+        </article>
+
+        <!-- Findings -->
+        <article class="finding-card">
+          <p class="card-number">03 / Key Insight</p>
+          <h3>What I Found</h3>
+          <p>
+            Customers on month-to-month contracts who call support
+            often are the most likely to leave.
+          </p>
+        </article>
+
+        <!-- Why It Matters -->
+        <article class="info-card">
+          <p class="card-number">04 / Business Impact</p>
+          <h3>Why It Matters</h3>
+          <p>
+            The company can call these customers first and fix
+            their problems before they cancel.
+          </p>
+        </article>
+
+        <!-- Tools -->
+        <article class="info-card">
+          <p class="card-number">05 / Technology</p>
+          <h3>Tools</h3>
+          <div class="tools">
+            <span class="tool-tag">Python</span>
+            <span class="tool-tag">pandas</span>
+            <span class="tool-tag">scikit-learn</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <section class="contact">
+    <div class="container">
+      <p class="section-label">Erin Thomas · Business Analytics</p>
+      <h2>Thank You for Exploring.</h2>
+      <p>
+        <a href="../index.html">← Return to my portfolio</a>
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    ERIN THOMAS &nbsp;·&nbsp; UNIVERSITY OF DELAWARE &nbsp;·&nbsp; 2026
+  </footer>
+
+</body>
+</html>
