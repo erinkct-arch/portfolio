@@ -1,0 +1,742 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Erin Thomas — Business Analytics student at the University of Delaware.">
+  <title>Erin Thomas | Business Analytics Portfolio</title>
+
+  <style>
+    :root {
+      --navy: #192d42;
+      --blue: #49677f;
+      --sage: #82978b;
+      --cream: #f7f7f3;
+      --white: #ffffff;
+      --text: #344252;
+      --muted: #78838d;
+      --border: #e3e8e7;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1080px, 88%);
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+    nav {
+      padding: 23px 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(247, 247, 243, 0.96);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      color: var(--navy);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 27px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--blue);
+    }
+
+    .nav-links a:hover {
+      color: var(--sage);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 105px 0 100px;
+      background: var(--white);
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      align-items: center;
+      gap: 75px;
+    }
+
+    .eyebrow {
+      color: var(--sage);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(46px, 7vw, 76px);
+      color: var(--navy);
+      line-height: 1.08;
+      font-weight: 400;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+    }
+
+    .headline {
+      color: var(--blue);
+      font-size: 18px;
+      max-width: 570px;
+      line-height: 1.6;
+    }
+
+    .hero-note {
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .profile-photo {
+      width: 260px;
+      height: 320px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 130px 130px 8px 8px;
+      display: block;
+      background: #e8ece9;
+      border: 7px solid var(--cream);
+    }
+
+    /* Sections */
+    section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 38px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--sage);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 39px;
+      font-weight: 400;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    /* About */
+    .about {
+      background: var(--cream);
+    }
+
+    .about-text {
+      max-width: 760px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      line-height: 1.85;
+      color: #526171;
+    }
+
+    /* Experience */
+    .experience {
+      background: var(--white);
+    }
+
+    .timeline {
+      border-left: 1px solid #ccd7d1;
+      margin-left: 8px;
+      padding-left: 35px;
+    }
+
+    .job {
+      position: relative;
+      padding-bottom: 39px;
+    }
+
+    .job:last-child {
+      padding-bottom: 0;
+    }
+
+    .job::before {
+      content: "";
+      position: absolute;
+      left: -41px;
+      top: 9px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--sage);
+      border: 3px solid white;
+      outline: 1px solid var(--sage);
+    }
+
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+
+    h3 {
+      font-size: 18px;
+      color: var(--navy);
+      font-weight: 650;
+    }
+
+    .date {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .role {
+      color: var(--blue);
+      font-size: 14px;
+      font-style: italic;
+      margin: 3px 0 10px;
+    }
+
+    .location {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .job ul {
+      padding-left: 19px;
+      color: #596777;
+      font-size: 14px;
+    }
+
+    .job li {
+      margin-bottom: 4px;
+    }
+
+    /* Education */
+    .education {
+      background: #edf1ee;
+    }
+
+    .education-card {
+      background: var(--white);
+      padding: 32px 35px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    .education-card h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 23px;
+    }
+
+    .school {
+      color: var(--blue);
+      margin: 6px 0;
+      font-size: 14px;
+    }
+
+    .education-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .education-details span {
+      padding: 8px 13px;
+      background: var(--cream);
+      border-radius: 3px;
+    }
+
+    /* Skills */
+    .skills {
+      background: var(--white);
+    }
+
+    .skill-group {
+      margin-bottom: 28px;
+    }
+
+    .skill-group h3 {
+      font-size: 14px;
+      margin-bottom: 13px;
+      color: var(--blue);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      padding: 9px 16px;
+      background: #edf1ee;
+      border: 1px solid #dce5df;
+      border-radius: 30px;
+      font-size: 13px;
+      color: #435a53;
+    }
+
+    /* Projects */
+    .projects {
+      background: var(--cream);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      display: block;
+      padding: 34px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(25, 45, 66, 0.08);
+    }
+
+    .project-number {
+      color: var(--sage);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .project-card h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Contact */
+    .contact {
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+      padding: 85px 0;
+    }
+
+    .contact .section-label {
+      color: #a7bdaf;
+    }
+
+    .contact h2 {
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .linkedin {
+      display: inline-block;
+      padding: 12px 25px;
+      border: 1px solid #a7bdaf;
+      color: white;
+      border-radius: 3px;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+
+    .linkedin:hover {
+      background: #314a5f;
+    }
+
+    footer {
+      padding: 20px;
+      text-align: center;
+      background: #142538;
+      color: #aab6c1;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    /* Mobile */
+    @media (max-width: 700px) {
+      .container {
+        width: 88%;
+      }
+
+      nav {
+        padding: 18px 0;
+      }
+
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 12px 18px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 65px 0;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .hero-text {
+        order: 1;
+      }
+
+      .profile-photo {
+        order: 0;
+        width: 190px;
+        height: 230px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        font-size: 53px;
+      }
+
+      .headline {
+        font-size: 16px;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      h2 {
+        font-size: 33px;
+      }
+
+      .about-text {
+        font-size: 18px;
+      }
+
+      .timeline {
+        padding-left: 25px;
+      }
+
+      .job::before {
+        left: -31px;
+      }
+
+      .job-top {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .education-card {
+        padding: 25px 22px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        padding: 27px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#home" class="logo">ET.</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="hero" id="home">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <p class="eyebrow">Business Analytics · Global Business</p>
+        <h1>Erin<br>Thomas.</h1>
+        <p class="headline">
+          Business Analytics Student | Bridging Data, Business Strategy,
+          Research, and Creative Communication.
+        </p>
+        <p class="hero-note">
+          UNIVERSITY OF DELAWARE &nbsp;·&nbsp; CLASS OF 2027
+        </p>
+      </div>
+
+      <img
+        class="profile-photo"
+        src="https://github.com/user-attachments/assets/2e9e93fd-c03b-42c6-a71e-ee26b2c64cb8"
+        alt="Portrait of Erin Thomas"
+      >
+    </div>
+  </header>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-heading">
+        <p class="section-label">01 / Introduction</p>
+        <h2>About Me</h2>
+      </div>
+
+      <p class="about-text">
+        I am a Global Business student concentrating in Business Analytics
+        with a minor in Writing at the University of Delaware. My experience
+        spans international policy research, market research, communications,
+        and creative editing, bringing together analytical thinking and
+        effective communication. I am interested in the intersection of
+        business, data, and global perspectives.
+      </p>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="experience" id="experience">
+    <div class="container">
+      <div class="section-heading">
+        <p class="section-label">02 / Professional Background</p>
+        <h2>Experience</h2>
+      </div>
+
+      <div class="timeline">
+
+        <article class="job">
+          <div class="job-top">
+            <h3>The Human Rights Campaign</h3>
+            <span class="date">June 2026 – August 2026</span>
+          </div>
+          <p class="role">Campaigns and Communications Intern</p>
+          <p class="location">Washington, D.C.</p>
+          <ul>
+            <li>Created content for media campaigns, rapid response events, and civic engagement.</li>
+            <li>Wrote project proposals and statement drafts representing the organization.</li>
+            <li>Conducted research on rapidly changing political landscapes across the U.S.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-top">
+            <h3>The Economist Impact, Singapore Office</h3>
+            <span class="date">March 2026 – May 2026</span>
+          </div>
+          <p class="role">Policy Research Intern</p>
+          <p class="location">Central Business District, Singapore</p>
+          <ul>
+            <li>Wrote comprehensive policy reports for multinational corporations.</li>
+            <li>Hosted multicultural events promoting humanitarian values.</li>
+            <li>Communicated across borders with company representatives.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-top">
+            <h3>The Biden Institute at the University of Delaware</h3>
+            <span class="date">September 2024 – Present</span>
+          </div>
+          <p class="role">Graphic Designer</p>
+          <p class="location">Newark, Delaware</p>
+          <ul>
+            <li>Designed graphics for University of Delaware events and political activities.</li>
+            <li>Wrote biographical memos and event information for executives.</li>
+            <li>Represented the Biden Institute at events and public occasions.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-top">
+            <h3>La Savonnerie du Malt</h3>
+            <span class="date">May 2024 – July 2024</span>
+          </div>
+          <p class="role">Field Research Intern</p>
+          <p class="location">Brussels, Belgium</p>
+          <ul>
+            <li>Conducted in-person market research for international business interests.</li>
+            <li>Recruited potential resellers for a French wellness product line.</li>
+            <li>Translated between French-speaking clients and an English-speaking team.</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="education" id="education">
+    <div class="container">
+      <div class="section-heading">
+        <p class="section-label">03 / Academic Background</p>
+        <h2>Education</h2>
+      </div>
+
+      <div class="education-card">
+        <h3>University of Delaware</h3>
+        <p class="school">Alfred Lerner College of Business & Economics</p>
+        <p class="location">Newark, Delaware · Expected May 2027</p>
+
+        <div class="education-details">
+          <span>Global Business Major</span>
+          <span>Business Analytics Concentration</span>
+          <span>Writing Minor</span>
+          <span>GPA: 3.89</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="skills" id="skills">
+    <div class="container">
+      <div class="section-heading">
+        <p class="section-label">04 / Capabilities</p>
+        <h2>Skills</h2>
+      </div>
+
+      <div class="skill-group">
+        <h3>Computer & Technical</h3>
+        <div class="tags">
+          <span class="tag">Microsoft Excel</span>
+          <span class="tag">Microsoft Access</span>
+          <span class="tag">Tableau</span>
+          <span class="tag">R Script</span>
+          <span class="tag">Microsoft Office</span>
+          <span class="tag">Adobe Suite</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Professional</h3>
+        <div class="tags">
+          <span class="tag">Business Analytics</span>
+          <span class="tag">Technical Writing</span>
+          <span class="tag">Creative Writing</span>
+          <span class="tag">Graphic Design</span>
+          <span class="tag">Editing</span>
+          <span class="tag">Public Speaking</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <div class="tags">
+          <span class="tag">English — Native</span>
+          <span class="tag">French — Conversational</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <div class="section-heading">
+        <p class="section-label">05 / Selected Work</p>
+        <h2>My Projects</h2>
+      </div>
+
+      <div class="project-grid">
+
+        <a class="project-card" href="projects/project-1.html">
+          <p class="project-number">Project 01</p>
+          <h3>My First Project</h3>
+          <p>Explore my first project.</p>
+          <span class="project-link">View Project →</span>
+        </a>
+
+        <a class="project-card" href="projects/project-2.html">
+          <p class="project-number">Project 02</p>
+          <h3>My Second Project</h3>
+          <p>Explore my second project.</p>
+          <span class="project-link">View Project →</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <p class="section-label">06 / Get in Touch</p>
+      <h2>Let's Connect.</h2>
+      <a
+        class="linkedin"
+        href="https://www.linkedin.com/in/erin-kylie-thomas/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Connect on LinkedIn ↗
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    ERIN THOMAS &nbsp;·&nbsp; UNIVERSITY OF DELAWARE &nbsp;·&nbsp; 2026
+  </footer>
+
+</body>
+</html>
