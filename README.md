@@ -29,6 +29,7 @@ I like to study the connections between analytics and art! This page is to explo
 <!-- Mission 2: this link works once you create projects/project-1.md -->
 - [My first project](projects/project-1.md)
 - [My second project](projects/project-2.md)
+- [Clustering project](projects/erinthomasassignment2.ipynb)
 
 ## Contact
 
